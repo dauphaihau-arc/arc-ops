@@ -30,20 +30,20 @@ From this directory:
 npm install
 ```
 
-Authenticate Wrangler if needed:
+Authenticate `cf` if needed:
 
 ```bash
-npx wrangler login
+npx cf auth login
 ```
 
 Set secrets and vars:
 
 ```bash
-npx wrangler secret put FX_SYNC_TRIGGER_SECRET
+npx cf workers secrets update FX_SYNC_TRIGGER_SECRET --worker arc-fx-sync-cron
 ```
 
 ```bash
-npx wrangler secret put FX_SYNC_URL
+npx cf workers secrets update FX_SYNC_URL --worker arc-fx-sync-cron
 ```
 
 Optional local dev file:
