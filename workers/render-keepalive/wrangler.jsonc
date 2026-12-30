@@ -9,7 +9,7 @@
     "crons": ["*/10 * * * *"]
   },
   "vars": {
-    "API_ORIGIN": "https://your-service.onrender.com",
+    "API_ORIGIN": "https://api.arc.hau.sarl",
     "KEEPALIVE_TIMEOUT_MS": "10000"
   }
 }

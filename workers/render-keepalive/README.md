@@ -23,7 +23,7 @@ Set `API_ORIGIN` in `wrangler.jsonc` to the deployed API origin (no trailing sla
 
 ```jsonc
 "vars": {
-  "API_ORIGIN": "https://your-service.onrender.com",
+  "API_ORIGIN": "https://api.arc.hau.sarl",
   "KEEPALIVE_TIMEOUT_MS": "10000"
 }
 ```
