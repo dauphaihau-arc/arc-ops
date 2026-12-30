@@ -9,6 +9,10 @@ Each worker is isolated under `workers/<name>/` with its own `wrangler.jsonc`, d
 | Worker | Schedule | Target | Purpose |
 |---|---|---|---|
 | `render-keepalive` | `*/10 * * * *` | `https://<api-host>/health/live` | Keeps the Render free-tier API instance warm so browser requests do not hit a cold start. |
+| `fx-sync-cron` | `0 * * * *` | `POST https://<api-host>/v1/internal/jobs/fx-sync` | Triggers the hourly FX sync job. |
+| `outbox-drain-cron` | `*/5 * * * *` | `POST https://<api-host>/v1/internal/jobs/drain` | Drains the durable outbox and runs payout/refund reconciliation ticks. |
+
+Workers previously lived under `apps/api/cloudflare/` in the API repo; `render-keepalive` was added when the ops repo was created.
 
 ## Conventions
 
