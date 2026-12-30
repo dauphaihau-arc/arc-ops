@@ -16,15 +16,15 @@ From this directory:
 
 ```bash
 npm install
-npx wrangler login
+npx cf auth login
 ```
 
-Set `API_ORIGIN` in `wrangler.jsonc` to the deployed API origin (no trailing slash), for example:
+Set `API_ORIGIN` in `cloudflare.config.ts` to the deployed API origin (no trailing slash), for example:
 
-```jsonc
-"vars": {
-  "API_ORIGIN": "https://api.arc.hau.sarl",
-  "KEEPALIVE_TIMEOUT_MS": "10000"
+```ts
+env: {
+  API_ORIGIN: bindings.text("https://api.arc.hau.sarl"),
+  KEEPALIVE_TIMEOUT_MS: bindings.text("10000"),
 }
 ```
 
@@ -40,11 +40,7 @@ cp .dev.vars.example .dev.vars
 npm run dev
 ```
 
-Test the scheduled handler locally:
-
-```bash
-curl "http://localhost:8787/__scheduled?cron=*/10+*+*+*+*"
-```
+Test the scheduled handler locally with the Local Explorer link printed by the dev server (append `/cdn-cgi/local/explorer`) and trigger the cron schedule there.
 
 Trigger manually:
 

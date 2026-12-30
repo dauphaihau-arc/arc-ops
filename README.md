@@ -2,7 +2,7 @@
 
 Operations assets for Arc deployments (Cloudflare Workers, cron jobs, platform keep-alives).
 
-Each worker is isolated under `workers/<name>/` with its own `wrangler.jsonc`, deploy script, and Cloudflare Worker name so jobs can deploy, rotate config, and fail independently.
+Each worker is isolated under `workers/<name>/` with its own `cloudflare.config.ts`, deploy script, and Cloudflare Worker name so jobs can deploy, rotate config, and fail independently.
 
 ## Workers
 
@@ -23,7 +23,7 @@ Workers previously lived under `apps/api/cloudflare/` in the API repo; `render-k
 ```bash
 cd workers/<name>
 npm install
-npx wrangler deploy
+npm run deploy   # cf deploy
 ```
 
 See each worker's README for required config and verification steps.

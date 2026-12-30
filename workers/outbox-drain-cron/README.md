@@ -31,20 +31,20 @@ From this directory:
 npm install
 ```
 
-Authenticate Wrangler if needed:
+Authenticate `cf` if needed:
 
 ```bash
-npx wrangler login
+npx cf auth login
 ```
 
 Set secrets and vars:
 
 ```bash
-npx wrangler secret put OUTBOX_DRAIN_TRIGGER_SECRET
+npx cf workers secrets update OUTBOX_DRAIN_TRIGGER_SECRET --worker arc-outbox-drain-cron
 ```
 
 ```bash
-npx wrangler secret put DRAIN_URL
+npx cf workers secrets update DRAIN_URL --worker arc-outbox-drain-cron
 ```
 
 Optional local dev file:

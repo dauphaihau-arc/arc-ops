@@ -1,13 +1,16 @@
 {
   "name": "arc-fx-sync-cron",
   "private": true,
+  "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "deploy": "wrangler deploy",
-    "dev": "wrangler dev --test-scheduled",
-    "typegen": "wrangler types"
+    "deploy": "cf deploy",
+    "dev": "cf dev",
+    "build": "cf build",
+    "typegen": "cf workers types"
   },
   "devDependencies": {
-    "wrangler": "^4.20.0"
+    "cf": "^1.4.0",
+    "wrangler": "^4.177.0"
   }
 }
