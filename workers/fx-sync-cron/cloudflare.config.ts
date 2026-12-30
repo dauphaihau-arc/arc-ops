@@ -17,6 +17,13 @@ export default defineConfig({
 				schedule: "0 * * * *",
 			}),
 		],
+		observability: {
+			logs: {
+				enabled: true,
+				invocationLogs: true,
+				persist: true,
+			},
+		},
 		env: {
 			FX_SYNC_TIMEOUT_MS: bindings.text("30000"),
 		},

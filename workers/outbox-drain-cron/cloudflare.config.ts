@@ -17,6 +17,13 @@ export default defineConfig({
 				schedule: "*/5 * * * *",
 			}),
 		],
+		observability: {
+			logs: {
+				enabled: true,
+				invocationLogs: true,
+				persist: true,
+			},
+		},
 		env: {
 			DRAIN_TIMEOUT_MS: bindings.text("90000"),
 		},

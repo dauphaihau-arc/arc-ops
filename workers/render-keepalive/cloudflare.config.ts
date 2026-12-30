@@ -17,6 +17,13 @@ export default defineConfig({
 				schedule: "*/10 * * * *",
 			}),
 		],
+		observability: {
+			logs: {
+				enabled: true,
+				invocationLogs: true,
+				persist: true,
+			},
+		},
 		env: {
 			API_ORIGIN: bindings.text("https://api.arc.hau.sarl"),
 			KEEPALIVE_TIMEOUT_MS: bindings.text("10000"),
