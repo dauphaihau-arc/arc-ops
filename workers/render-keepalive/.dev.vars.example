@@ -1,0 +1,2 @@
+API_ORIGIN=https://your-service.onrender.com
+KEEPALIVE_TIMEOUT_MS=10000
